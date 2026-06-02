@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PI1Doc — Processos Inteligentes 1Doc</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0a0c10;--surface:#111419;--surface2:#181c23;--surface3:#1e2230;
+      --border:#1e2330;--border2:#252c3a;
+      --text:#e8eaf0;--muted:#6b7280;--muted2:#4a5266;
+      --teal:#00d4aa;--blue:#3b82f6;--amber:#f59e0b;
+      --coral:#f97316;--purple:#a78bfa;--green:#34d399;--pink:#f472b6;
+    }
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;padding:32px 24px 48px;max-width:920px;margin:0 auto}
+
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+    .logo-area{display:flex;align-items:center;gap:10px}
+    .logo-mark{width:30px;height:30px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:#000}
+    .logo-text{font-size:13px;font-weight:500;color:var(--muted)}
+    .badge{font-family:'DM Mono',monospace;font-size:10px;color:var(--teal);background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.25);border-radius:20px;padding:3px 10px;letter-spacing:0.08em;text-transform:uppercase}
+
+    .hero{margin-bottom:28px}
+    .eyebrow{font-family:'DM Mono',monospace;font-size:10px;color:var(--teal);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .eyebrow::before{content:'';width:16px;height:1px;background:var(--teal)}
+    h1{font-size:26px;font-weight:300;color:var(--text);line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+    h1 strong{font-weight:600;color:#fff}
+    .hero-desc{font-size:13px;color:var(--muted);max-width:580px;line-height:1.7}
+
+    .def-box{background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--teal);border-radius:10px;padding:16px 20px;margin-bottom:28px}
+    .def-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--teal);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:6px}
+    .def-text{font-size:13px;color:#c8cdd8;line-height:1.65}
+    .def-text em{color:#fff;font-style:normal;font-weight:500}
+
+    .sec{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+    .sec::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    /* ARCH */
+    .arch-wrap{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:4px;margin-bottom:28px;position:relative}
+    .arch-outer{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:10px;color:var(--purple);background:var(--surface);border:1px solid rgba(167,139,250,0.25);border-radius:20px;padding:3px 14px;white-space:nowrap;letter-spacing:0.04em}
+
+    /* BPM GROUP */
+    .bpm-group{
+      border:1px solid rgba(0,212,170,0.25);
+      border-radius:11px;
+      margin:4px;
+      background:rgba(0,212,170,0.03);
+      position:relative;
+      padding-bottom:4px;
+    }
+    .bpm-group-label{
+      position:absolute;top:-10px;left:14px;
+      font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+      color:var(--teal);background:var(--surface);
+      border:1px solid rgba(0,212,170,0.3);
+      border-radius:20px;padding:2px 10px;
+      letter-spacing:0.08em;text-transform:uppercase;
+      display:flex;align-items:center;gap:5px;
+    }
+
+    .arch-layer{border-radius:8px;padding:11px 13px;margin:4px;display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:center;transition:filter .15s;cursor:default}
+    .arch-layer:hover{filter:brightness(1.1)}
+    .arch-layer.bpm{background:rgba(0,212,170,0.07);border:1px solid rgba(0,212,170,0.15)}
+    .arch-layer.modeler{background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.13)}
+    .arch-layer.forms{background:rgba(244,114,182,0.06);border:1px solid rgba(244,114,182,0.13)}
+    .arch-layer.workflow{background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15)}
+    .arch-layer.boat{background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15)}
+    .arch-layer.chat{background:rgba(249,115,22,0.06);border:1px solid rgba(249,115,22,0.15)}
+
+    .l-name{font-size:14px;font-weight:600;letter-spacing:-0.2px}
+    .l-sub{font-size:11px;font-weight:400;margin-top:2px}
+    .l-engine{display:inline-flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:9px;color:var(--teal);background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.25);border-radius:20px;padding:2px 8px;margin-top:4px;width:fit-content;letter-spacing:0.06em}
+    .arch-layer.bpm .l-name{color:var(--teal)}.arch-layer.bpm .l-sub{color:rgba(0,212,170,0.55)}
+    .arch-layer.modeler .l-name{color:var(--green)}.arch-layer.modeler .l-sub{color:rgba(52,211,153,0.55)}
+    .arch-layer.forms .l-name{color:var(--pink)}.arch-layer.forms .l-sub{color:rgba(244,114,182,0.55)}
+    .arch-layer.workflow .l-name{color:var(--blue)}.arch-layer.workflow .l-sub{color:rgba(59,130,246,0.55)}
+    .arch-layer.boat .l-name{color:var(--amber)}.arch-layer.boat .l-sub{color:rgba(245,158,11,0.55)}
+    .arch-layer.chat .l-name{color:var(--coral)}.arch-layer.chat .l-sub{color:rgba(249,115,22,0.55)}
+
+    .chips{display:flex;flex-wrap:wrap;gap:5px}
+    .chip{font-family:'DM Mono',monospace;font-size:10px;border-radius:5px;padding:3px 9px}
+    .arch-layer.bpm .chip{background:rgba(0,212,170,0.1);color:var(--teal);border:1px solid rgba(0,212,170,0.2)}
+    .arch-layer.modeler .chip{background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.2)}
+    .arch-layer.forms .chip{background:rgba(244,114,182,0.1);color:var(--pink);border:1px solid rgba(244,114,182,0.2)}
+    .arch-layer.workflow .chip{background:rgba(59,130,246,0.1);color:var(--blue);border:1px solid rgba(59,130,246,0.2)}
+    .arch-layer.boat .chip{background:rgba(245,158,11,0.1);color:var(--amber);border:1px solid rgba(245,158,11,0.2)}
+    .arch-layer.chat .chip{background:rgba(249,115,22,0.1);color:var(--coral);border:1px solid rgba(249,115,22,0.2)}
+
+    .inner-arrow{display:flex;justify-content:center;height:14px;position:relative}
+    .inner-arrow::before{content:'';width:1px;height:100%;background:rgba(0,212,170,0.15);position:absolute;left:50%}
+    .inner-dot{width:14px;height:14px;background:var(--surface);border:1px solid rgba(0,212,170,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1;font-size:7px;color:rgba(0,212,170,0.5)}
+
+    .arch-arrow{display:flex;justify-content:center;height:18px;position:relative;margin:0 4px}
+    .arch-arrow::before{content:'';width:1px;height:100%;background:var(--border2);position:absolute;left:50%}
+    .arch-arrow-dot{width:16px;height:16px;background:var(--surface2);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1;font-size:8px;color:var(--muted2)}
+
+    .chat-row{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:9px 14px;display:flex;align-items:center;gap:12px;margin:4px 8px 8px}
+    .chat-q{font-size:12px;color:#c8cdd8;border-left:2px solid var(--coral);padding-left:10px;font-style:italic;flex:1}
+    .chat-flow{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted2);white-space:nowrap}
+
+    /* EXAMPLES */
+    .examples-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:28px}
+    .ex-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:15px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+    .ex-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+    .ex-card.automation::before{background:var(--amber)}
+    .ex-card.modeler::before{background:var(--green)}
+    .ex-card.forms::before{background:var(--pink)}
+
+    .ex-tag{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:20px;width:fit-content}
+    .ex-card.automation .ex-tag{color:var(--amber);background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2)}
+    .ex-card.modeler .ex-tag{color:var(--green);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2)}
+    .ex-card.forms .ex-tag{color:var(--pink);background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.2)}
+
+    .ex-scenario{font-size:11px;color:var(--muted);font-style:italic;padding:8px 10px;background:var(--surface2);border-radius:6px;line-height:1.5;border-left:2px solid var(--border2)}
+    .ex-card.automation .ex-scenario{border-left-color:var(--amber)}
+    .ex-card.modeler .ex-scenario{border-left-color:var(--green)}
+    .ex-card.forms .ex-scenario{border-left-color:var(--pink)}
+
+    .ex-title{font-size:12px;font-weight:600;color:var(--text)}
+    .ex-steps{display:flex;flex-direction:column;gap:5px}
+    .ex-step{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--muted);line-height:1.45}
+    .ex-step-n{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted2);min-width:14px;padding-top:1px}
+    .ex-step strong{color:var(--text);font-weight:500}
+
+    /* UNIQUE CALLOUT */
+    .unique-box{border-radius:8px;padding:10px 12px;margin-top:2px;display:flex;flex-direction:column;gap:5px}
+    .ex-card.modeler .unique-box{background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.18)}
+    .unique-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--green);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:3px}
+    .unique-item{font-size:10px;color:rgba(52,211,153,0.8);line-height:1.4;display:flex;align-items:flex-start;gap:5px}
+    .unique-item::before{content:'→';color:var(--green);flex-shrink:0;opacity:0.6}
+
+    /* BOTTOM */
+    .bot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+    .info-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:15px 17px}
+    .ic-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+    .ic-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+    .dot-teal{background:var(--teal)}.dot-amber{background:var(--amber)}
+    .flow-list{display:flex;flex-direction:column;gap:6px}
+    .flow-item{display:flex;align-items:flex-start;gap:9px}
+    .flow-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted2);min-width:16px;padding-top:1px}
+    .flow-t{font-size:12px;color:var(--muted);line-height:1.45}
+    .flow-t strong{color:var(--text);font-weight:500}
+    .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .ba-col{border-radius:7px;padding:10px 11px}
+    .ba-col.b{background:rgba(107,114,128,0.06);border:1px solid var(--border)}
+    .ba-col.a{background:rgba(0,212,170,0.05);border:1px solid rgba(0,212,170,0.18)}
+    .ba-ttl{font-size:9px;font-weight:600;color:var(--muted2);margin-bottom:7px;letter-spacing:0.06em;text-transform:uppercase}
+    .ba-col.a .ba-ttl{color:var(--teal)}
+    .ba-items{display:flex;flex-direction:column;gap:4px}
+    .ba-i{font-size:11px;color:var(--muted);line-height:1.4;display:flex;align-items:flex-start;gap:5px}
+    .ba-i::before{content:'—';color:var(--muted2);flex-shrink:0;font-size:10px;padding-top:1px}
+    .ba-col.a .ba-i::before{content:'✓';color:var(--teal)}
+    .ba-col.a .ba-i{color:#9ca3b0}
+
+    .footer{padding-top:18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .ft-left{font-size:11px;color:var(--muted2)}
+    .ft-left strong{color:var(--muted);font-weight:500}
+    .team{display:flex;gap:6px}
+    .tc{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted2);background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:3px 8px}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-area">
+    <div class="logo-mark">1D</div>
+    <span class="logo-text">1Doc · Projeto Unique</span>
+  </div>
+  <span class="badge">Mai 2026 · Em andamento</span>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">O que são processos inteligentes</div>
+  <h1>Fluxos que <strong>pensam, decidem</strong><br>e avançam <strong>sozinhos.</strong></h1>
+  <p class="hero-desc">Processos Inteligentes transformam fluxos manuais — que dependem de pessoas lembrando de agir — em experiências guiadas, rastreáveis e automáticas dentro da 1Doc.</p>
+</div>
+
+<div class="def-box">
+  <div class="def-label">Definição de trabalho</div>
+  <div class="def-text">
+    Um <em>Processo Inteligente</em> é um fluxo que possui <em>motor BPM</em> para orquestrar etapas, <em>modelagem visual</em> para desenhar e simular o processo antes de publicar, <em>formulários dinâmicos</em> por fase, e <em>automações</em> para reagir a eventos — tudo podendo ser acionado por linguagem natural.
+  </div>
+</div>
+
+<div class="sec">Arquitetura · PI1Doc</div>
+
+<div class="arch-wrap">
+  <div class="arch-outer">PI1Doc — Processos Inteligentes 1Doc</div>
+
+  <!-- BPM GROUP -->
+  <div class="bpm-group" style="margin-top:14px">
+    <div class="bpm-group-label">⚙ BPM — motor + modelagem + formulários</div>
+
+    <div class="arch-layer bpm" style="margin-top:14px">
+      <div>
+        <div class="l-name">BPM Engine</div>
+        <div class="l-sub">Camunda · Orquestração</div>
+        <div class="l-engine">⚙ engine central</div>
+      </div>
+      <div class="chips">
+        <span class="chip">Orquestração de etapas</span>
+        <span class="chip">Regras de negócio</span>
+        <span class="chip">SLAs e timers</span>
+        <span class="chip">BPMN 2.0</span>
+        <span class="chip">Swimlanes por setor</span>
+      </div>
+    </div>
+
+    <div class="inner-arrow"><div class="inner-dot">↓</div></div>
+
+    <div class="arch-layer modeler">
+      <div>
+        <div class="l-name">Modelagem</div>
+        <div class="l-sub">Business Process Modelling</div>
+      </div>
+      <div class="chips">
+        <span class="chip">Editor BPMN visual</span>
+        <span class="chip">Gateways e decisões</span>
+        <span class="chip">Simular antes de publicar</span>
+        <span class="chip">Documentação automática</span>
+        <span class="chip">Publicar → Camunda</span>
+      </div>
+    </div>
+
+    <div class="inner-arrow"><div class="inner-dot">↓</div></div>
+
+    <div class="arch-layer forms">
+      <div>
+        <div class="l-name">Formulários</div>
+        <div class="l-sub">Por etapa do fluxo</div>
+      </div>
+      <div class="chips">
+        <span class="chip">Form vinculado à etapa</span>
+        <span class="chip">Campos dinâmicos</span>
+        <span class="chip">Upload por fase</span>
+        <span class="chip">Validações obrigatórias</span>
+        <span class="chip">Dados viram registro</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-arrow"><div class="arch-arrow-dot">↓</div></div>
+
+  <div class="arch-layer workflow">
+    <div>
+      <div class="l-name">Workflow</div>
+      <div class="l-sub">Fluxos inteligentes</div>
+    </div>
+    <div class="chips">
+      <span class="chip">Aprovações guiadas</span>
+      <span class="chip">Notificações</span>
+      <span class="chip">Integrações externas</span>
+      <span class="chip">Tarefas por setor</span>
+    </div>
+  </div>
+
+  <div class="arch-arrow"><div class="arch-arrow-dot">↓</div></div>
+
+  <div class="arch-layer boat">
+    <div>
+      <div class="l-name">BOAT</div>
+      <div class="l-sub">Automação e IA</div>
+    </div>
+    <div class="chips">
+      <span class="chip">Automações RPA</span>
+      <span class="chip">IA generativa</span>
+      <span class="chip">Agentes autônomos</span>
+      <span class="chip">Triggers por evento</span>
+      <span class="chip">Timers e alertas</span>
+    </div>
+  </div>
+
+  <div class="arch-arrow"><div class="arch-arrow-dot">↓</div></div>
+
+  <div class="arch-layer chat">
+    <div>
+      <div class="l-name">Interface</div>
+      <div class="l-sub">Chat · Voz · Assistente</div>
+    </div>
+    <div class="chips">
+      <span class="chip">Linguagem natural</span>
+      <span class="chip">Multicanal</span>
+      <span class="chip">Acionamento por voz</span>
+    </div>
+  </div>
+
+  <div class="chat-row">
+    <div class="chat-q">"Crie uma solicitação de férias pra mim"</div>
+    <div class="chat-flow">→ BPM → Form → Workflow → Tarefa gerada</div>
+  </div>
+</div>
+
+<div class="sec">Exemplos práticos · Onde cada coisa se encaixa</div>
+
+<div class="examples-grid">
+
+  <div class="ex-card automation">
+    <div class="ex-tag">⚡ BOAT · Automação</div>
+    <div class="ex-scenario">"Quero que toda vez que um prazo esteja a 3 dias de vencer, aconteça tal coisa"</div>
+    <div class="ex-title">Alerta automático de prazo</div>
+    <div class="ex-steps">
+      <div class="ex-step"><span class="ex-step-n">01</span><span>Timer configurado no BOAT: <strong>gatilho D-3 do vencimento</strong></span></div>
+      <div class="ex-step"><span class="ex-step-n">02</span><span>Evento dispara notificação para o setor responsável</span></div>
+      <div class="ex-step"><span class="ex-step-n">03</span><span>Tarefa urgente aparece no módulo de Tarefas</span></div>
+      <div class="ex-step"><span class="ex-step-n">04</span><span>Se não resolvida em 24h, <strong>escala automaticamente</strong> para o gestor</span></div>
+    </div>
+  </div>
+
+  <div class="ex-card modeler">
+    <div class="ex-tag">🗺 Modelagem · BPM</div>
+    <div class="ex-scenario">"Quero criar um fluxo de licitação com aprovação em 3 setores e desvios condicionais"</div>
+    <div class="ex-title">Fluxo multi-setor com decisões</div>
+    <div class="ex-steps">
+      <div class="ex-step"><span class="ex-step-n">01</span><span>Abre o <strong>editor BPMN visual</strong> e desenha as etapas no canvas</span></div>
+      <div class="ex-step"><span class="ex-step-n">02</span><span>Define swimlanes por setor e <strong>gateways de decisão</strong> (aprovado / recusado / ajuste)</span></div>
+      <div class="ex-step"><span class="ex-step-n">03</span><span><strong>Simula o processo</strong> antes de publicar — testa caminhos e valida regras</span></div>
+      <div class="ex-step"><span class="ex-step-n">04</span><span>Publica no Camunda — <strong>documentação gerada automaticamente</strong></span></div>
+    </div>
+    <div class="unique-box">
+      <div class="unique-label">Por que não dá pra fazer isso no BOAT</div>
+      <div class="unique-item">BOAT executa ações pontuais — não orquestra um fluxo inteiro de múltiplas etapas</div>
+      <div class="unique-item">Modelagem define a lógica visual do processo antes de qualquer automação existir</div>
+      <div class="unique-item">Simulação e documentação automática são exclusivos da camada de modelagem</div>
+    </div>
+  </div>
+
+  <div class="ex-card forms">
+    <div class="ex-tag">📋 Formulários · por etapa</div>
+    <div class="ex-scenario">"Na etapa de aprovação, o gestor precisa preencher uma justificativa obrigatória"</div>
+    <div class="ex-title">Form contextual por fase</div>
+    <div class="ex-steps">
+      <div class="ex-step"><span class="ex-step-n">01</span><span>Cada etapa do BPMN tem seu <strong>próprio formulário vinculado</strong></span></div>
+      <div class="ex-step"><span class="ex-step-n">02</span><span>Modal de Resolver abre o form <strong>correto da fase atual</strong></span></div>
+      <div class="ex-step"><span class="ex-step-n">03</span><span>Campo obrigatório <strong>bloqueia avanço</strong> até ser preenchido</span></div>
+      <div class="ex-step"><span class="ex-step-n">04</span><span>Dados do form viram <strong>registro automático</strong> no processo</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sec">Contexto · Antes e depois</div>
+
+<div class="bot-grid">
+  <div class="info-card">
+    <div class="ic-title"><span class="ic-dot dot-teal"></span>Como funciona na prática</div>
+    <div class="flow-list">
+      <div class="flow-item"><span class="flow-n">01</span><span class="flow-t">Processo modelado visualmente no <strong>editor BPMN</strong> e simulado</span></div>
+      <div class="flow-item"><span class="flow-n">02</span><span class="flow-t">Fluxo publicado no Camunda — <strong>formulários vinculados por etapa</strong></span></div>
+      <div class="flow-item"><span class="flow-n">03</span><span class="flow-t"><strong>Tarefa gerada automaticamente</strong> no módulo de Tarefas do setor</span></div>
+      <div class="flow-item"><span class="flow-n">04</span><span class="flow-t">Servidor abre modal → preenche form → clica <strong>Aprovar / Recusar</strong></span></div>
+      <div class="flow-item"><span class="flow-n">05</span><span class="flow-t">Camunda <strong>executa, encaminha e registra</strong> — BPMN atualiza em tempo real</span></div>
+    </div>
+  </div>
+  <div class="info-card">
+    <div class="ic-title"><span class="ic-dot dot-amber"></span>A virada de chave</div>
+    <div class="ba">
+      <div class="ba-col b">
+        <div class="ba-ttl">Hoje</div>
+        <div class="ba-items">
+          <div class="ba-i">Tramitação manual via respostas</div>
+          <div class="ba-i">Depende de alguém lembrar</div>
+          <div class="ba-i">Sem visibilidade de etapa</div>
+          <div class="ba-i">Encaminhamento humano</div>
+          <div class="ba-i">Prazos sem alerta</div>
+        </div>
+      </div>
+      <div class="ba-col a">
+        <div class="ba-ttl">Com PI</div>
+        <div class="ba-items">
+          <div class="ba-i">Fluxo modelado e simulado</div>
+          <div class="ba-i">Sistema notifica e encaminha</div>
+          <div class="ba-i">BPMN mostra onde está</div>
+          <div class="ba-i">Camunda executa</div>
+          <div class="ba-i">Alertas automáticos D-3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft-left"><strong>Softplan · 1Doc</strong> &nbsp;·&nbsp; Projeto Unique · PI1Doc &nbsp;·&nbsp; Documento interno · Mai 2026</div>
+  <div class="team">
+    <span class="tc">CL · Design</span>
+    <span class="tc">NH · PM</span>
+    <span class="tc">MC · PM</span>
+  </div>
+</div>
+
+</body>
+</html>
